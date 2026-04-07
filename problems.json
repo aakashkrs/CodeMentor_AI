@@ -1,0 +1,767 @@
+[
+  {
+    "title": "Check Anagram",
+    "description": "Given two strings s and t, return true if t is an anagram of s, and false otherwise.\n\nAn anagram is a word or phrase formed by rearranging the letters of a different word or phrase, using all the original letters exactly once.\n\nExample 1:\nInput: s = \"anagram\", t = \"nagaram\"\nOutput: true\n\nExample 2:\nInput: s = \"rat\", t = \"car\"\nOutput: false",
+    "difficulty": "easy",
+    "tags": ["String", "Hash Table", "Sorting"],
+    "visibleTestCases": [
+      { "input": "s=anagram, t=nagaram", "output": "true", "explanation": "Both strings contain the same characters with same frequencies." }
+    ],
+    "hiddenTestCases": [
+      { "input": "s=rat, t=car", "output": "false" },
+      { "input": "s=a, t=a", "output": "true" },
+      { "input": "s=ab, t=a", "output": "false" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool isAnagram(string s, string t) {\n\n}\n\nint main() {\n    string input;\n    getline(cin, input);\n\n    size_t commaPos = input.find(',');\n    string s = input.substr(input.find('=') + 1, commaPos - input.find('=') - 1);\n    string t = input.substr(input.rfind('=') + 1);\n\n    cout << (isAnagram(s, t) ? \"true\" : \"false\");\n    return 0;\n}" },
+      { "language": "java", "initialCode": "import java.util.*;\n\npublic class Main {\n    public static boolean isAnagram(String s, String t) {\n\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String input = sc.nextLine();\n\n        String[] parts = input.split(\",\");\n        String s = parts[0].split(\"=\")[1].trim();\n        String t = parts[1].split(\"=\")[1].trim();\n\n        System.out.print(isAnagram(s, t) ? \"true\" : \"false\");\n    }\n}" },
+      { "language": "javascript", "initialCode": "function isAnagram(s, t) {\n\n}\n\nconst input = require('fs').readFileSync(0, 'utf8').trim();\nconst parts = input.split(',');\nconst s = parts[0].split('=')[1].trim();\nconst t = parts[1].split('=')[1].trim();\n\nprocess.stdout.write(String(isAnagram(s, t)));" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool isAnagram(string s, string t) {\n    sort(s.begin(), s.end());\n    sort(t.begin(), t.end());\n    return s == t;\n}\n\nint main() {\n    string input;\n    getline(cin, input);\n\n    size_t commaPos = input.find(',');\n    string s = input.substr(input.find('=') + 1, commaPos - input.find('=') - 1);\n    string t = input.substr(input.rfind('=') + 1);\n\n    cout << (isAnagram(s, t) ? \"true\" : \"false\");\n    return 0;\n}" },
+      { "language": "java", "completeCode": "import java.util.*;\n\npublic class Main {\n    public static boolean isAnagram(String s, String t) {\n        char[] a = s.toCharArray();\n        char[] b = t.toCharArray();\n        Arrays.sort(a);\n        Arrays.sort(b);\n        return Arrays.equals(a, b);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String input = sc.nextLine();\n\n        String[] parts = input.split(\",\");\n        String s = parts[0].split(\"=\")[1].trim();\n        String t = parts[1].split(\"=\")[1].trim();\n\n        System.out.print(isAnagram(s, t) ? \"true\" : \"false\");\n    }\n}" },
+      { "language": "javascript", "completeCode": "function isAnagram(s, t) {\n  return s.split('').sort().join('') === t.split('').sort().join('');\n}\n\nconst input = require('fs').readFileSync(0, 'utf8').trim();\nconst parts = input.split(',');\nconst s = parts[0].split('=')[1].trim();\nconst t = parts[1].split('=')[1].trim();\n\nprocess.stdout.write(String(isAnagram(s, t)));" }
+    ]
+  },
+  {
+    "title": "Two Sum",
+    "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice. You can return the answer in any order.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\nExplanation: Because nums[0] + nums[1] == 9, we return [0, 1].\n\nExample 2:\nInput: nums = [3,2,4], target = 6\nOutput: [1,2]\n\nExample 3:\nInput: nums = [3,3], target = 6\nOutput: [0,1]",
+    "difficulty": "easy",
+    "tags": ["Array", "Hash Table"],
+    "visibleTestCases": [
+      { "input": "nums=[2,7,11,15], target=9", "output": "[0,1]", "explanation": "nums[0] + nums[1] = 2 + 7 = 9." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[3,2,4], target=6", "output": "[1,2]" },
+      { "input": "nums=[3,3], target=6", "output": "[0,1]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "vector<int> twoSum(vector<int>& nums, int target) {\n\n}" },
+      { "language": "java", "initialCode": "public int[] twoSum(int[] nums, int target) {\n\n}" },
+      { "language": "javascript", "initialCode": "function twoSum(nums, target) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "vector<int> twoSum(vector<int>& nums, int target) { unordered_map<int,int> m; for(int i=0;i<nums.size();i++){ int d=target-nums[i]; if(m.count(d)) return {m[d],i}; m[nums[i]]=i; } return {}; }" },
+      { "language": "java", "completeCode": "public int[] twoSum(int[] nums, int target) { Map<Integer,Integer> map=new HashMap<>(); for(int i=0;i<nums.length;i++){ int d=target-nums[i]; if(map.containsKey(d)) return new int[]{map.get(d),i}; map.put(nums[i],i); } return new int[]{}; }" },
+      { "language": "javascript", "completeCode": "function twoSum(nums,target){ const map={}; for(let i=0;i<nums.length;i++){ const d=target-nums[i]; if(map[d]!==undefined) return [map[d],i]; map[nums[i]]=i; } }" }
+    ]
+  },
+  {
+    "title": "Reverse String",
+    "description": "Write a function that reverses a string. The input string is given as an array of characters s.\n\nYou must do this by modifying the input array in-place with O(1) extra memory.\n\nExample 1:\nInput: s = ['h','e','l','l','o']\nOutput: ['o','l','l','e','h']\n\nExample 2:\nInput: s = ['H','a','n','n','a','h']\nOutput: ['h','a','n','n','a','H']",
+    "difficulty": "easy",
+    "tags": ["String", "Two Pointers"],
+    "visibleTestCases": [
+      { "input": "s=hello", "output": "olleh", "explanation": "The string is reversed character by character using two pointers." }
+    ],
+    "hiddenTestCases": [
+      { "input": "s=Hannah", "output": "hannaH" },
+      { "input": "s=a", "output": "a" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "string reverseString(string s) {\n\n}" },
+      { "language": "java", "initialCode": "public String reverseString(String s) {\n\n}" },
+      { "language": "javascript", "initialCode": "function reverseString(s) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "string reverseString(string s) { reverse(s.begin(),s.end()); return s; }" },
+      { "language": "java", "completeCode": "public String reverseString(String s) { return new StringBuilder(s).reverse().toString(); }" },
+      { "language": "javascript", "completeCode": "function reverseString(s){ return s.split('').reverse().join(''); }" }
+    ]
+  },
+  {
+    "title": "Check Palindrome",
+    "description": "A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward.\n\nGiven a string s, return true if it is a palindrome, or false otherwise.\n\nExample 1:\nInput: s = \"madam\"\nOutput: true\nExplanation: \"madam\" is a palindrome.\n\nExample 2:\nInput: s = \"race a car\"\nOutput: false\n\nExample 3:\nInput: s = \" \"\nOutput: true\nExplanation: After removing non-alphanumerics, s is an empty string which is a palindrome.",
+    "difficulty": "easy",
+    "tags": ["String", "Two Pointers"],
+    "visibleTestCases": [
+      { "input": "s=madam", "output": "true", "explanation": "madam reads the same forward and backward." }
+    ],
+    "hiddenTestCases": [
+      { "input": "s=racecar", "output": "true" },
+      { "input": "s=hello", "output": "false" },
+      { "input": "s=A man a plan a canal Panama", "output": "true" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "bool isPalindrome(string s) {\n\n}" },
+      { "language": "java", "initialCode": "public boolean isPalindrome(String s) {\n\n}" },
+      { "language": "javascript", "initialCode": "function isPalindrome(s) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "bool isPalindrome(string s) { string t=s; reverse(t.begin(),t.end()); return s==t; }" },
+      { "language": "java", "completeCode": "public boolean isPalindrome(String s) { return s.equals(new StringBuilder(s).reverse().toString()); }" },
+      { "language": "javascript", "completeCode": "function isPalindrome(s){ return s===s.split('').reverse().join(''); }" }
+    ]
+  },
+  {
+    "title": "Binary Search",
+    "description": "Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. If target exists, then return its index. Otherwise, return -1.\n\nYou must write an algorithm with O(log n) runtime complexity.\n\nExample 1:\nInput: nums = [1,2,3,4,5], target = 4\nOutput: 3\n\nExample 2:\nInput: nums = [1,3,5,7,9], target = 6\nOutput: -1",
+    "difficulty": "easy",
+    "tags": ["Array", "Binary Search"],
+    "visibleTestCases": [
+      { "input": "nums=[1,2,3,4,5], target=4", "output": "3", "explanation": "4 is at index 3 in the array." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[1,3,5,7,9], target=6", "output": "-1" },
+      { "input": "nums=[-1,0,3,5,9,12], target=9", "output": "4" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int binarySearch(vector<int>& nums, int target) {\n\n}" },
+      { "language": "java", "initialCode": "public int binarySearch(int[] nums, int target) {\n\n}" },
+      { "language": "javascript", "initialCode": "function binarySearch(nums, target) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int binarySearch(vector<int>& nums, int target) { int l=0,r=nums.size()-1; while(l<=r){ int m=(l+r)/2; if(nums[m]==target) return m; else if(nums[m]<target) l=m+1; else r=m-1; } return -1; }" },
+      { "language": "java", "completeCode": "public int binarySearch(int[] nums, int target) { int l=0,r=nums.length-1; while(l<=r){ int m=(l+r)/2; if(nums[m]==target) return m; else if(nums[m]<target) l=m+1; else r=m-1; } return -1; }" },
+      { "language": "javascript", "completeCode": "function binarySearch(nums,target){ let l=0,r=nums.length-1; while(l<=r){ const m=Math.floor((l+r)/2); if(nums[m]===target) return m; if(nums[m]<target) l=m+1; else r=m-1; } return -1; }" }
+    ]
+  },
+  {
+    "title": "Find Maximum Element",
+    "description": "Given an integer array nums, return the maximum element in the array.\n\nYou must write an algorithm with O(n) time complexity.\n\nExample 1:\nInput: nums = [1,5,3,9,2]\nOutput: 9\nExplanation: 9 is the largest element.\n\nExample 2:\nInput: nums = [-3,-1,-7,-2]\nOutput: -1",
+    "difficulty": "easy",
+    "tags": ["Array"],
+    "visibleTestCases": [
+      { "input": "nums=[1,5,3,9,2]", "output": "9", "explanation": "9 is the maximum value in the array." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[-3,-1,-7]", "output": "-1" },
+      { "input": "nums=[42]", "output": "42" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int findMax(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public int findMax(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function findMax(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int findMax(vector<int>& nums) { return *max_element(nums.begin(),nums.end()); }" },
+      { "language": "java", "completeCode": "public int findMax(int[] nums) { int max=Integer.MIN_VALUE; for(int n:nums) max=Math.max(max,n); return max; }" },
+      { "language": "javascript", "completeCode": "function findMax(nums){ return Math.max(...nums); }" }
+    ]
+  },
+  {
+    "title": "FizzBuzz",
+    "description": "Given an integer n, return a string array answer (1-indexed) where:\n• answer[i] == \"FizzBuzz\" if i is divisible by 3 and 5.\n• answer[i] == \"Fizz\" if i is divisible by 3.\n• answer[i] == \"Buzz\" if i is divisible by 5.\n• answer[i] == i (as a string) if none of the above conditions are true.\n\nExample 1:\nInput: n = 3\nOutput: [\"1\",\"2\",\"Fizz\"]\n\nExample 2:\nInput: n = 5\nOutput: [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]\n\nExample 3:\nInput: n = 15\nOutput: [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\",\"Fizz\",\"7\",\"8\",\"Fizz\",\"Buzz\",\"11\",\"Fizz\",\"13\",\"14\",\"FizzBuzz\"]",
+    "difficulty": "easy",
+    "tags": ["Math", "String", "Simulation"],
+    "visibleTestCases": [
+      { "input": "n=5", "output": "[\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]", "explanation": "3 is divisible by 3 → Fizz. 5 is divisible by 5 → Buzz." }
+    ],
+    "hiddenTestCases": [
+      { "input": "n=15", "output": "[\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\",\"Fizz\",\"7\",\"8\",\"Fizz\",\"Buzz\",\"11\",\"Fizz\",\"13\",\"14\",\"FizzBuzz\"]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "vector<string> fizzBuzz(int n) {\n\n}" },
+      { "language": "java", "initialCode": "public List<String> fizzBuzz(int n) {\n\n}" },
+      { "language": "javascript", "initialCode": "function fizzBuzz(n) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "vector<string> fizzBuzz(int n) { vector<string> res; for(int i=1;i<=n;i++){ if(i%15==0) res.push_back(\"FizzBuzz\"); else if(i%3==0) res.push_back(\"Fizz\"); else if(i%5==0) res.push_back(\"Buzz\"); else res.push_back(to_string(i)); } return res; }" },
+      { "language": "java", "completeCode": "public List<String> fizzBuzz(int n) { List<String> res=new ArrayList<>(); for(int i=1;i<=n;i++){ if(i%15==0) res.add(\"FizzBuzz\"); else if(i%3==0) res.add(\"Fizz\"); else if(i%5==0) res.add(\"Buzz\"); else res.add(String.valueOf(i)); } return res; }" },
+      { "language": "javascript", "completeCode": "function fizzBuzz(n){ const res=[]; for(let i=1;i<=n;i++){ if(i%15===0) res.push('FizzBuzz'); else if(i%3===0) res.push('Fizz'); else if(i%5===0) res.push('Buzz'); else res.push(String(i)); } return res; }" }
+    ]
+  },
+  {
+    "title": "Valid Parentheses",
+    "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.\n\nAn input string is valid if:\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.\n\nExample 1:\nInput: s = \"()\"\nOutput: true\n\nExample 2:\nInput: s = \"()[]{}\"\nOutput: true\n\nExample 3:\nInput: s = \"(]\"\nOutput: false\n\nExample 4:\nInput: s = \"([)]\"\nOutput: false",
+    "difficulty": "easy",
+    "tags": ["String", "Stack"],
+    "visibleTestCases": [
+      { "input": "s=()", "output": "true", "explanation": "Opening and closing bracket match correctly." }
+    ],
+    "hiddenTestCases": [
+      { "input": "s=()[]{}", "output": "true" },
+      { "input": "s=(]", "output": "false" },
+      { "input": "s=([)]", "output": "false" },
+      { "input": "s={[]}", "output": "true" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "bool isValid(string s) {\n\n}" },
+      { "language": "java", "initialCode": "public boolean isValid(String s) {\n\n}" },
+      { "language": "javascript", "initialCode": "function isValid(s) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "bool isValid(string s) { stack<char> st; for(char c:s){ if(c=='('||c=='{'||c=='[') st.push(c); else{ if(st.empty()) return false; char t=st.top(); st.pop(); if((c==')'&&t!='(')||(c=='}'&&t!='{')||(c==']'&&t!='[')) return false; } } return st.empty(); }" },
+      { "language": "java", "completeCode": "public boolean isValid(String s) { Deque<Character> stack=new ArrayDeque<>(); for(char c:s.toCharArray()){ if(c=='('||c=='{'||c=='[') stack.push(c); else{ if(stack.isEmpty()) return false; char t=stack.pop(); if((c==')'&&t!='(')||(c=='}'&&t!='{')||(c==']'&&t!='[')) return false; } } return stack.isEmpty(); }" },
+      { "language": "javascript", "completeCode": "function isValid(s){ const stack=[],map={')':'(','}':-'{',']':'['}; for(const c of s){ if('([{'.includes(c)) stack.push(c); else if(stack.pop()!==map[c]) return false; } return stack.length===0; }" }
+    ]
+  },
+  {
+    "title": "Climbing Stairs",
+    "description": "You are climbing a staircase. It takes n steps to reach the top.\n\nEach time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?\n\nExample 1:\nInput: n = 2\nOutput: 2\nExplanation: There are two ways to climb to the top.\n1. 1 step + 1 step\n2. 2 steps\n\nExample 2:\nInput: n = 3\nOutput: 3\nExplanation:\n1. 1 step + 1 step + 1 step\n2. 1 step + 2 steps\n3. 2 steps + 1 step",
+    "difficulty": "easy",
+    "tags": ["Math", "Dynamic Programming", "Memoization"],
+    "visibleTestCases": [
+      { "input": "n=3", "output": "3", "explanation": "Three distinct ways: 1+1+1, 1+2, 2+1." }
+    ],
+    "hiddenTestCases": [
+      { "input": "n=1", "output": "1" },
+      { "input": "n=5", "output": "8" },
+      { "input": "n=10", "output": "89" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int climbStairs(int n) {\n\n}" },
+      { "language": "java", "initialCode": "public int climbStairs(int n) {\n\n}" },
+      { "language": "javascript", "initialCode": "function climbStairs(n) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int climbStairs(int n) { int a=1,b=1; for(int i=2;i<=n;i++){ int c=a+b; a=b; b=c; } return b; }" },
+      { "language": "java", "completeCode": "public int climbStairs(int n) { int a=1,b=1; for(int i=2;i<=n;i++){ int c=a+b; a=b; b=c; } return b; }" },
+      { "language": "javascript", "completeCode": "function climbStairs(n){ let a=1,b=1; for(let i=2;i<=n;i++) [a,b]=[b,a+b]; return b; }" }
+    ]
+  },
+  {
+    "title": "Contains Duplicate",
+    "description": "Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.\n\nExample 1:\nInput: nums = [1,2,3,1]\nOutput: true\nExplanation: 1 appears at index 0 and 3.\n\nExample 2:\nInput: nums = [1,2,3,4]\nOutput: false\nExplanation: All elements are distinct.\n\nExample 3:\nInput: nums = [1,1,1,3,3,4,3,2,4,2]\nOutput: true",
+    "difficulty": "easy",
+    "tags": ["Array", "Hash Table", "Sorting"],
+    "visibleTestCases": [
+      { "input": "nums=[1,2,3,1]", "output": "true", "explanation": "The value 1 appears twice at indices 0 and 3." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[1,2,3,4]", "output": "false" },
+      { "input": "nums=[1,1,1,3,3,4,3,2,4,2]", "output": "true" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "bool containsDuplicate(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public boolean containsDuplicate(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function containsDuplicate(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "bool containsDuplicate(vector<int>& nums) { unordered_set<int> s(nums.begin(),nums.end()); return s.size()!=nums.size(); }" },
+      { "language": "java", "completeCode": "public boolean containsDuplicate(int[] nums) { Set<Integer> set=new HashSet<>(); for(int n:nums) if(!set.add(n)) return true; return false; }" },
+      { "language": "javascript", "completeCode": "function containsDuplicate(nums){ return new Set(nums).size!==nums.length; }" }
+    ]
+  },
+  {
+    "title": "Single Number",
+    "description": "Given a non-empty array of integers nums, every element appears twice except for one. Find that single one.\n\nYou must implement a solution with a linear runtime complexity and use only constant extra space.\n\nExample 1:\nInput: nums = [2,2,1]\nOutput: 1\n\nExample 2:\nInput: nums = [4,1,2,1,2]\nOutput: 4\nExplanation: 4 appears only once.\n\nExample 3:\nInput: nums = [1]\nOutput: 1",
+    "difficulty": "easy",
+    "tags": ["Array", "Bit Manipulation"],
+    "visibleTestCases": [
+      { "input": "nums=[4,1,2,1,2]", "output": "4", "explanation": "4 is the only element that appears once. XOR of all elements cancels pairs." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[2,2,1]", "output": "1" },
+      { "input": "nums=[1]", "output": "1" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int singleNumber(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public int singleNumber(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function singleNumber(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int singleNumber(vector<int>& nums) { int res=0; for(int n:nums) res^=n; return res; }" },
+      { "language": "java", "completeCode": "public int singleNumber(int[] nums) { int res=0; for(int n:nums) res^=n; return res; }" },
+      { "language": "javascript", "completeCode": "function singleNumber(nums){ return nums.reduce((acc,n)=>acc^n,0); }" }
+    ]
+  },
+  {
+    "title": "Move Zeroes",
+    "description": "Given an integer array nums, move all 0's to the end of it while maintaining the relative order of the non-zero elements.\n\nNote: You must do this in-place without making a copy of the array.\n\nExample 1:\nInput: nums = [0,1,0,3,12]\nOutput: [1,3,12,0,0]\n\nExample 2:\nInput: nums = [0]\nOutput: [0]\n\nConstraints:\n- 1 <= nums.length <= 10^4\n- -2^31 <= nums[i] <= 2^31 - 1",
+    "difficulty": "easy",
+    "tags": ["Array", "Two Pointers"],
+    "visibleTestCases": [
+      { "input": "nums=[0,1,0,3,12]", "output": "[1,3,12,0,0]", "explanation": "Non-zero elements maintain relative order; zeroes are pushed to the end." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[0]", "output": "[0]" },
+      { "input": "nums=[1,0,0,2,3]", "output": "[1,2,3,0,0]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "void moveZeroes(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public void moveZeroes(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function moveZeroes(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "void moveZeroes(vector<int>& nums) { int pos=0; for(int n:nums) if(n!=0) nums[pos++]=n; while(pos<nums.size()) nums[pos++]=0; }" },
+      { "language": "java", "completeCode": "public void moveZeroes(int[] nums) { int pos=0; for(int n:nums) if(n!=0) nums[pos++]=n; while(pos<nums.length) nums[pos++]=0; }" },
+      { "language": "javascript", "completeCode": "function moveZeroes(nums){ let pos=0; for(let i=0;i<nums.length;i++) if(nums[i]!==0) nums[pos++]=nums[i]; while(pos<nums.length) nums[pos++]=0; }" }
+    ]
+  },
+  {
+    "title": "Best Time to Buy and Sell Stock",
+    "description": "You are given an array prices where prices[i] is the price of a given stock on the i-th day.\n\nYou want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.\n\nReturn the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.\n\nExample 1:\nInput: prices = [7,1,5,3,6,4]\nOutput: 5\nExplanation: Buy on day 2 (price=1) and sell on day 5 (price=6), profit = 6-1 = 5.\n\nExample 2:\nInput: prices = [7,6,4,3,1]\nOutput: 0\nExplanation: No profitable transaction is possible.",
+    "difficulty": "easy",
+    "tags": ["Array", "Dynamic Programming"],
+    "visibleTestCases": [
+      { "input": "prices=[7,1,5,3,6,4]", "output": "5", "explanation": "Buy at price 1 (day 2) and sell at price 6 (day 5) for max profit of 5." }
+    ],
+    "hiddenTestCases": [
+      { "input": "prices=[7,6,4,3,1]", "output": "0" },
+      { "input": "prices=[2,4,1]", "output": "2" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int maxProfit(vector<int>& prices) {\n\n}" },
+      { "language": "java", "initialCode": "public int maxProfit(int[] prices) {\n\n}" },
+      { "language": "javascript", "initialCode": "function maxProfit(prices) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int maxProfit(vector<int>& prices) { int minP=INT_MAX,maxP=0; for(int p:prices){ minP=min(minP,p); maxP=max(maxP,p-minP); } return maxP; }" },
+      { "language": "java", "completeCode": "public int maxProfit(int[] prices) { int min=Integer.MAX_VALUE,max=0; for(int p:prices){ min=Math.min(min,p); max=Math.max(max,p-min); } return max; }" },
+      { "language": "javascript", "completeCode": "function maxProfit(prices){ let min=Infinity,max=0; for(const p of prices){ min=Math.min(min,p); max=Math.max(max,p-min); } return max; }" }
+    ]
+  },
+  {
+    "title": "Longest Common Prefix",
+    "description": "Write a function to find the longest common prefix string amongst an array of strings.\n\nIf there is no common prefix, return an empty string \"\".\n\nExample 1:\nInput: strs = [\"flower\",\"flow\",\"flight\"]\nOutput: \"fl\"\n\nExample 2:\nInput: strs = [\"dog\",\"racecar\",\"car\"]\nOutput: \"\"\nExplanation: There is no common prefix among the input strings.\n\nConstraints:\n- 1 <= strs.length <= 200\n- 0 <= strs[i].length <= 200\n- strs[i] consists of only lowercase English letters.",
+    "difficulty": "easy",
+    "tags": ["String", "Trie"],
+    "visibleTestCases": [
+      { "input": "strs=[\"flower\",\"flow\",\"flight\"]", "output": "\"fl\"", "explanation": "\"fl\" is the longest prefix shared by all three strings." }
+    ],
+    "hiddenTestCases": [
+      { "input": "strs=[\"dog\",\"racecar\",\"car\"]", "output": "\"\"" },
+      { "input": "strs=[\"interview\",\"interact\",\"interface\"]", "output": "\"inter\"" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "string longestCommonPrefix(vector<string>& strs) {\n\n}" },
+      { "language": "java", "initialCode": "public String longestCommonPrefix(String[] strs) {\n\n}" },
+      { "language": "javascript", "initialCode": "function longestCommonPrefix(strs) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "string longestCommonPrefix(vector<string>& strs) { string prefix=strs[0]; for(auto& s:strs) while(s.find(prefix)!=0) prefix=prefix.substr(0,prefix.size()-1); return prefix; }" },
+      { "language": "java", "completeCode": "public String longestCommonPrefix(String[] strs) { String prefix=strs[0]; for(String s:strs) while(!s.startsWith(prefix)) prefix=prefix.substring(0,prefix.length()-1); return prefix; }" },
+      { "language": "javascript", "completeCode": "function longestCommonPrefix(strs){ let prefix=strs[0]; for(let i=1;i<strs.length;i++) while(!strs[i].startsWith(prefix)) prefix=prefix.slice(0,-1); return prefix; }" }
+    ]
+  },
+  {
+    "title": "Maximum Subarray",
+    "description": "Given an integer array nums, find the subarray with the largest sum, and return its sum.\n\nA subarray is a contiguous non-empty sequence of elements within an array.\n\nExample 1:\nInput: nums = [-2,1,-3,4,-1,2,1,-5,4]\nOutput: 6\nExplanation: The subarray [4,-1,2,1] has the largest sum 6.\n\nExample 2:\nInput: nums = [1]\nOutput: 1\n\nExample 3:\nInput: nums = [5,4,-1,7,8]\nOutput: 23\n\nConstraints:\n- 1 <= nums.length <= 10^5\n- -10^4 <= nums[i] <= 10^4",
+    "difficulty": "medium",
+    "tags": ["Array", "Dynamic Programming", "Divide and Conquer"],
+    "visibleTestCases": [
+      { "input": "nums=[-2,1,-3,4,-1,2,1,-5,4]", "output": "6", "explanation": "Subarray [4,-1,2,1] yields the maximum sum of 6." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[1]", "output": "1" },
+      { "input": "nums=[5,4,-1,7,8]", "output": "23" },
+      { "input": "nums=[-1,-2,-3]", "output": "-1" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int maxSubArray(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public int maxSubArray(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function maxSubArray(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int maxSubArray(vector<int>& nums) { int maxSum=nums[0],cur=nums[0]; for(int i=1;i<nums.size();i++){ cur=max(nums[i],cur+nums[i]); maxSum=max(maxSum,cur); } return maxSum; }" },
+      { "language": "java", "completeCode": "public int maxSubArray(int[] nums) { int max=nums[0],cur=nums[0]; for(int i=1;i<nums.length;i++){ cur=Math.max(nums[i],cur+nums[i]); max=Math.max(max,cur); } return max; }" },
+      { "language": "javascript", "completeCode": "function maxSubArray(nums){ let max=nums[0],cur=nums[0]; for(let i=1;i<nums.length;i++){ cur=Math.max(nums[i],cur+nums[i]); max=Math.max(max,cur); } return max; }" }
+    ]
+  },
+  {
+    "title": "3Sum",
+    "description": "Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, j != k, and nums[i] + nums[j] + nums[k] == 0.\n\nThe solution set must not contain duplicate triplets.\n\nExample 1:\nInput: nums = [-1,0,1,2,-1,-4]\nOutput: [[-1,-1,2],[-1,0,1]]\n\nExample 2:\nInput: nums = [0,1,1]\nOutput: []\n\nExample 3:\nInput: nums = [0,0,0]\nOutput: [[0,0,0]]",
+    "difficulty": "medium",
+    "tags": ["Array", "Two Pointers", "Sorting"],
+    "visibleTestCases": [
+      { "input": "nums=[-1,0,1,2,-1,-4]", "output": "[[-1,-1,2],[-1,0,1]]", "explanation": "Sort the array then use two pointers from both ends for each element." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[0,1,1]", "output": "[]" },
+      { "input": "nums=[0,0,0]", "output": "[[0,0,0]]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "vector<vector<int>> threeSum(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public List<List<Integer>> threeSum(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function threeSum(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "vector<vector<int>> threeSum(vector<int>& nums) { sort(nums.begin(),nums.end()); vector<vector<int>> res; for(int i=0;i<nums.size()-2;i++){ if(i>0&&nums[i]==nums[i-1]) continue; int l=i+1,r=nums.size()-1; while(l<r){ int s=nums[i]+nums[l]+nums[r]; if(s==0){res.push_back({nums[i],nums[l],nums[r]});while(l<r&&nums[l]==nums[l+1])l++;while(l<r&&nums[r]==nums[r-1])r--;l++;r--;} else if(s<0) l++; else r--; } } return res; }" },
+      { "language": "java", "completeCode": "public List<List<Integer>> threeSum(int[] nums) { Arrays.sort(nums); List<List<Integer>> res=new ArrayList<>(); for(int i=0;i<nums.length-2;i++){ if(i>0&&nums[i]==nums[i-1]) continue; int l=i+1,r=nums.length-1; while(l<r){ int s=nums[i]+nums[l]+nums[r]; if(s==0){res.add(Arrays.asList(nums[i],nums[l],nums[r]));while(l<r&&nums[l]==nums[l+1])l++;while(l<r&&nums[r]==nums[r-1])r--;l++;r--;} else if(s<0) l++; else r--; } } return res; }" },
+      { "language": "javascript", "completeCode": "function threeSum(nums){ nums.sort((a,b)=>a-b); const res=[]; for(let i=0;i<nums.length-2;i++){ if(i>0&&nums[i]===nums[i-1]) continue; let l=i+1,r=nums.length-1; while(l<r){ const s=nums[i]+nums[l]+nums[r]; if(s===0){res.push([nums[i],nums[l],nums[r]]);while(l<r&&nums[l]===nums[l+1])l++;while(l<r&&nums[r]===nums[r-1])r--;l++;r--;} else if(s<0) l++; else r--; } } return res; }" }
+    ]
+  },
+  {
+    "title": "Longest Substring Without Repeating Characters",
+    "description": "Given a string s, find the length of the longest substring without repeating characters.\n\nExample 1:\nInput: s = \"abcabcbb\"\nOutput: 3\nExplanation: The answer is \"abc\", with the length of 3.\n\nExample 2:\nInput: s = \"bbbbb\"\nOutput: 1\nExplanation: The answer is \"b\", with the length of 1.\n\nExample 3:\nInput: s = \"pwwkew\"\nOutput: 3\nExplanation: The answer is \"wke\".\n\nConstraints:\n- 0 <= s.length <= 5 * 10^4\n- s consists of English letters, digits, symbols and spaces.",
+    "difficulty": "medium",
+    "tags": ["Hash Table", "String", "Sliding Window"],
+    "visibleTestCases": [
+      { "input": "s=abcabcbb", "output": "3", "explanation": "The sliding window \"abc\" has length 3 with no repeating characters." }
+    ],
+    "hiddenTestCases": [
+      { "input": "s=bbbbb", "output": "1" },
+      { "input": "s=pwwkew", "output": "3" },
+      { "input": "s=\" \"", "output": "1" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int lengthOfLongestSubstring(string s) {\n\n}" },
+      { "language": "java", "initialCode": "public int lengthOfLongestSubstring(String s) {\n\n}" },
+      { "language": "javascript", "initialCode": "function lengthOfLongestSubstring(s) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int lengthOfLongestSubstring(string s) { unordered_map<char,int> map; int max=0,left=0; for(int r=0;r<s.size();r++){ if(map.count(s[r])) left=std::max(left,map[s[r]]+1); map[s[r]]=r; max=std::max(max,r-left+1); } return max; }" },
+      { "language": "java", "completeCode": "public int lengthOfLongestSubstring(String s) { Map<Character,Integer> map=new HashMap<>(); int max=0,left=0; for(int r=0;r<s.length();r++){ if(map.containsKey(s.charAt(r))) left=Math.max(left,map.get(s.charAt(r))+1); map.put(s.charAt(r),r); max=Math.max(max,r-left+1); } return max; }" },
+      { "language": "javascript", "completeCode": "function lengthOfLongestSubstring(s){ const map=new Map(); let max=0,left=0; for(let r=0;r<s.length;r++){ if(map.has(s[r])) left=Math.max(left,map.get(s[r])+1); map.set(s[r],r); max=Math.max(max,r-left+1); } return max; }" }
+    ]
+  },
+  {
+    "title": "Number of Islands",
+    "description": "Given an m x n 2D binary grid which represents a map of '1's (land) and '0's (water), return the number of islands.\n\nAn island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are surrounded by water.\n\nExample 1:\nInput: grid = [[\"1\",\"1\",\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"0\",\"0\"]]\nOutput: 1\n\nExample 2:\nInput: grid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]\nOutput: 3",
+    "difficulty": "medium",
+    "tags": ["Array", "DFS", "BFS", "Matrix", "Union Find"],
+    "visibleTestCases": [
+      { "input": "grid=[[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"],[\"0\",\"0\",\"1\"]]", "output": "2", "explanation": "Two separate islands exist in the grid." }
+    ],
+    "hiddenTestCases": [
+      { "input": "grid=[[\"1\"]]", "output": "1" },
+      { "input": "grid=[[\"0\"]]", "output": "0" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int numIslands(vector<vector<char>>& grid) {\n\n}" },
+      { "language": "java", "initialCode": "public int numIslands(char[][] grid) {\n\n}" },
+      { "language": "javascript", "initialCode": "function numIslands(grid) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int numIslands(vector<vector<char>>& grid) { int count=0; function<void(int,int)> dfs=[&](int i,int j){ if(i<0||i>=grid.size()||j<0||j>=grid[0].size()||grid[i][j]=='0') return; grid[i][j]='0'; dfs(i+1,j);dfs(i-1,j);dfs(i,j+1);dfs(i,j-1); }; for(int i=0;i<grid.size();i++) for(int j=0;j<grid[0].size();j++) if(grid[i][j]=='1'){dfs(i,j);count++;} return count; }" },
+      { "language": "java", "completeCode": "public int numIslands(char[][] grid) { int count=0; for(int i=0;i<grid.length;i++) for(int j=0;j<grid[0].length;j++) if(grid[i][j]=='1'){dfs(grid,i,j);count++;} return count; } void dfs(char[][] g,int i,int j){ if(i<0||i>=g.length||j<0||j>=g[0].length||g[i][j]=='0') return; g[i][j]='0'; dfs(g,i+1,j);dfs(g,i-1,j);dfs(g,i,j+1);dfs(g,i,j-1); }" },
+      { "language": "javascript", "completeCode": "function numIslands(grid){ let count=0; const dfs=(i,j)=>{ if(i<0||i>=grid.length||j<0||j>=grid[0].length||grid[i][j]==='0') return; grid[i][j]='0'; dfs(i+1,j);dfs(i-1,j);dfs(i,j+1);dfs(i,j-1); }; for(let i=0;i<grid.length;i++) for(let j=0;j<grid[0].length;j++) if(grid[i][j]==='1'){dfs(i,j);count++;} return count; }" }
+    ]
+  },
+  {
+    "title": "Product of Array Except Self",
+    "description": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].\n\nThe product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.\n\nYou must write an algorithm that runs in O(n) time and without using the division operation.\n\nExample 1:\nInput: nums = [1,2,3,4]\nOutput: [24,12,8,6]\n\nExample 2:\nInput: nums = [-1,1,0,-3,3]\nOutput: [0,0,9,0,0]",
+    "difficulty": "medium",
+    "tags": ["Array", "Prefix Sum"],
+    "visibleTestCases": [
+      { "input": "nums=[1,2,3,4]", "output": "[24,12,8,6]", "explanation": "Use prefix and suffix product arrays multiplied together for each index." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[-1,1,0,-3,3]", "output": "[0,0,9,0,0]" },
+      { "input": "nums=[2,3]", "output": "[3,2]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "vector<int> productExceptSelf(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public int[] productExceptSelf(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function productExceptSelf(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "vector<int> productExceptSelf(vector<int>& nums) { int n=nums.size(); vector<int> res(n,1); int left=1; for(int i=0;i<n;i++){res[i]=left;left*=nums[i];} int right=1; for(int i=n-1;i>=0;i--){res[i]*=right;right*=nums[i];} return res; }" },
+      { "language": "java", "completeCode": "public int[] productExceptSelf(int[] nums) { int n=nums.length; int[] res=new int[n]; Arrays.fill(res,1); int left=1; for(int i=0;i<n;i++){res[i]=left;left*=nums[i];} int right=1; for(int i=n-1;i>=0;i--){res[i]*=right;right*=nums[i];} return res; }" },
+      { "language": "javascript", "completeCode": "function productExceptSelf(nums){ const n=nums.length,res=new Array(n).fill(1); let left=1; for(let i=0;i<n;i++){res[i]=left;left*=nums[i];} let right=1; for(let i=n-1;i>=0;i--){res[i]*=right;right*=nums[i];} return res; }" }
+    ]
+  },
+  {
+    "title": "Coin Change",
+    "description": "You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money.\n\nReturn the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.\n\nYou may assume that you have an infinite number of each kind of coin.\n\nExample 1:\nInput: coins = [1,5,11], amount = 15\nOutput: 1\nExplanation: 15 = 15 (one coin of denomination 11 doesn't work, but coins=[1,5,11] → 11+... wait 15 itself: 15=5+5+5 → 3 coins or 11+... no. Best: 5+5+5=3)\n\nExample 2:\nInput: coins = [1,2,5], amount = 11\nOutput: 3\nExplanation: 11 = 5 + 5 + 1.\n\nExample 3:\nInput: coins = [2], amount = 3\nOutput: -1",
+    "difficulty": "medium",
+    "tags": ["Array", "Dynamic Programming", "BFS"],
+    "visibleTestCases": [
+      { "input": "coins=[1,2,5], amount=11", "output": "3", "explanation": "11 = 5 + 5 + 1, using 3 coins." }
+    ],
+    "hiddenTestCases": [
+      { "input": "coins=[2], amount=3", "output": "-1" },
+      { "input": "coins=[1], amount=0", "output": "0" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int coinChange(vector<int>& coins, int amount) {\n\n}" },
+      { "language": "java", "initialCode": "public int coinChange(int[] coins, int amount) {\n\n}" },
+      { "language": "javascript", "initialCode": "function coinChange(coins, amount) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int coinChange(vector<int>& coins, int amount) { vector<int> dp(amount+1,INT_MAX); dp[0]=0; for(int i=1;i<=amount;i++) for(int c:coins) if(i>=c&&dp[i-c]!=INT_MAX) dp[i]=min(dp[i],dp[i-c]+1); return dp[amount]==INT_MAX?-1:dp[amount]; }" },
+      { "language": "java", "completeCode": "public int coinChange(int[] coins, int amount) { int[] dp=new int[amount+1]; Arrays.fill(dp,amount+1); dp[0]=0; for(int i=1;i<=amount;i++) for(int c:coins) if(i>=c) dp[i]=Math.min(dp[i],dp[i-c]+1); return dp[amount]>amount?-1:dp[amount]; }" },
+      { "language": "javascript", "completeCode": "function coinChange(coins,amount){ const dp=new Array(amount+1).fill(Infinity); dp[0]=0; for(let i=1;i<=amount;i++) for(const c of coins) if(i>=c) dp[i]=Math.min(dp[i],dp[i-c]+1); return dp[amount]===Infinity?-1:dp[amount]; }" }
+    ]
+  },
+  {
+    "title": "Rotate Array",
+    "description": "Given an integer array nums, rotate the array to the right by k steps, where k is non-negative.\n\nExample 1:\nInput: nums = [1,2,3,4,5,6,7], k = 3\nOutput: [5,6,7,1,2,3,4]\nExplanation:\nRotate 1: [7,1,2,3,4,5,6]\nRotate 2: [6,7,1,2,3,4,5]\nRotate 3: [5,6,7,1,2,3,4]\n\nExample 2:\nInput: nums = [-1,-100,3,99], k = 2\nOutput: [3,99,-1,-100]\n\nConstraints:\n- 1 <= nums.length <= 10^5\n- 0 <= k <= 10^5",
+    "difficulty": "medium",
+    "tags": ["Array", "Math", "Two Pointers"],
+    "visibleTestCases": [
+      { "input": "nums=[1,2,3,4,5,6,7], k=3", "output": "[5,6,7,1,2,3,4]", "explanation": "Reverse entire array, then reverse first k elements, then reverse remaining." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[-1,-100,3,99], k=2", "output": "[3,99,-1,-100]" },
+      { "input": "nums=[1,2], k=3", "output": "[2,1]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "void rotate(vector<int>& nums, int k) {\n\n}" },
+      { "language": "java", "initialCode": "public void rotate(int[] nums, int k) {\n\n}" },
+      { "language": "javascript", "initialCode": "function rotate(nums, k) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "void rotate(vector<int>& nums, int k) { k%=nums.size(); reverse(nums.begin(),nums.end()); reverse(nums.begin(),nums.begin()+k); reverse(nums.begin()+k,nums.end()); }" },
+      { "language": "java", "completeCode": "public void rotate(int[] nums, int k) { k%=nums.length; reverse(nums,0,nums.length-1); reverse(nums,0,k-1); reverse(nums,k,nums.length-1); } void reverse(int[] nums,int l,int r){ while(l<r){int t=nums[l];nums[l]=nums[r];nums[r]=t;l++;r--;} }" },
+      { "language": "javascript", "completeCode": "function rotate(nums,k){ k%=nums.length; const rev=(l,r)=>{while(l<r)[nums[l],nums[r]]=[nums[r],nums[l]],l++,r--;}; rev(0,nums.length-1); rev(0,k-1); rev(k,nums.length-1); }" }
+    ]
+  },
+  {
+    "title": "Linked List Cycle",
+    "description": "Given head, the head of a linked list, determine if the linked list has a cycle in it.\n\nThere is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer.\n\nReturn true if there is a cycle in the linked list. Otherwise, return false.\n\nExample 1:\nInput: head = [3,2,0,-4], pos = 1\nOutput: true\nExplanation: There is a cycle, tail connects to node at index 1.\n\nExample 2:\nInput: head = [1,2], pos = 0\nOutput: true\n\nExample 3:\nInput: head = [1], pos = -1\nOutput: false\n\nConstraints:\n- 0 <= number of nodes <= 10^4\n- Use Floyd's Tortoise and Hare algorithm for O(1) space.",
+    "difficulty": "easy",
+    "tags": ["Linked List", "Hash Table", "Two Pointers"],
+    "visibleTestCases": [
+      { "input": "head=[3,2,0,-4], pos=1", "output": "true", "explanation": "Slow and fast pointer will eventually meet if a cycle exists." }
+    ],
+    "hiddenTestCases": [
+      { "input": "head=[1,2], pos=0", "output": "true" },
+      { "input": "head=[1], pos=-1", "output": "false" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "bool hasCycle(ListNode *head) {\n\n}" },
+      { "language": "java", "initialCode": "public boolean hasCycle(ListNode head) {\n\n}" },
+      { "language": "javascript", "initialCode": "function hasCycle(head) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "bool hasCycle(ListNode *head) { ListNode *slow=head,*fast=head; while(fast&&fast->next){ slow=slow->next; fast=fast->next->next; if(slow==fast) return true; } return false; }" },
+      { "language": "java", "completeCode": "public boolean hasCycle(ListNode head) { ListNode slow=head,fast=head; while(fast!=null&&fast.next!=null){ slow=slow.next; fast=fast.next.next; if(slow==fast) return true; } return false; }" },
+      { "language": "javascript", "completeCode": "function hasCycle(head){ let slow=head,fast=head; while(fast&&fast.next){ slow=slow.next; fast=fast.next.next; if(slow===fast) return true; } return false; }" }
+    ]
+  },
+  {
+    "title": "Merge Two Sorted Lists",
+    "description": "You are given the heads of two sorted linked lists list1 and list2.\n\nMerge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.\n\nReturn the head of the merged linked list.\n\nExample 1:\nInput: list1 = [1,2,4], list2 = [1,3,4]\nOutput: [1,1,2,3,4,4]\n\nExample 2:\nInput: list1 = [], list2 = []\nOutput: []\n\nExample 3:\nInput: list1 = [], list2 = [0]\nOutput: [0]\n\nConstraints:\n- The number of nodes in both lists is in the range [0, 50].\n- -100 <= Node.val <= 100\n- Both lists are sorted in non-decreasing order.",
+    "difficulty": "easy",
+    "tags": ["Linked List", "Recursion"],
+    "visibleTestCases": [
+      { "input": "list1=[1,2,4], list2=[1,3,4]", "output": "[1,1,2,3,4,4]", "explanation": "Compare heads at each step and link the smaller node." }
+    ],
+    "hiddenTestCases": [
+      { "input": "list1=[], list2=[]", "output": "[]" },
+      { "input": "list1=[], list2=[0]", "output": "[0]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) {\n\n}" },
+      { "language": "java", "initialCode": "public ListNode mergeTwoLists(ListNode l1, ListNode l2) {\n\n}" },
+      { "language": "javascript", "initialCode": "function mergeTwoLists(l1, l2) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) { if(!l1) return l2; if(!l2) return l1; if(l1->val<=l2->val){l1->next=mergeTwoLists(l1->next,l2);return l1;} l2->next=mergeTwoLists(l1,l2->next); return l2; }" },
+      { "language": "java", "completeCode": "public ListNode mergeTwoLists(ListNode l1, ListNode l2) { if(l1==null) return l2; if(l2==null) return l1; if(l1.val<=l2.val){l1.next=mergeTwoLists(l1.next,l2);return l1;} l2.next=mergeTwoLists(l1,l2.next); return l2; }" },
+      { "language": "javascript", "completeCode": "function mergeTwoLists(l1,l2){ if(!l1) return l2; if(!l2) return l1; if(l1.val<=l2.val){l1.next=mergeTwoLists(l1.next,l2);return l1;} l2.next=mergeTwoLists(l1,l2.next); return l2; }" }
+    ]
+  },
+  {
+    "title": "Word Search",
+    "description": "Given an m x n grid of characters board and a string word, return true if word exists in the grid.\n\nThe word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.\n\nExample 1:\nInput: board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"\nOutput: true\n\nExample 2:\nInput: board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"\nOutput: false\n\nConstraints:\n- m == board.length, n == board[i].length\n- 1 <= m, n <= 6\n- 1 <= word.length <= 15",
+    "difficulty": "medium",
+    "tags": ["Array", "Backtracking", "DFS", "Matrix"],
+    "visibleTestCases": [
+      { "input": "board=[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word=ABCCED", "output": "true", "explanation": "DFS with backtracking explores all paths from each starting cell." }
+    ],
+    "hiddenTestCases": [
+      { "input": "word=SEE", "output": "true" },
+      { "input": "word=ABCB", "output": "false" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "bool exist(vector<vector<char>>& board, string word) {\n\n}" },
+      { "language": "java", "initialCode": "public boolean exist(char[][] board, String word) {\n\n}" },
+      { "language": "javascript", "initialCode": "function exist(board, word) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "bool exist(vector<vector<char>>& board, string word) { function<bool(int,int,int)> dfs=[&](int i,int j,int k)->bool{ if(k==word.size()) return true; if(i<0||i>=board.size()||j<0||j>=board[0].size()||board[i][j]!=word[k]) return false; char tmp=board[i][j]; board[i][j]='#'; bool found=dfs(i+1,j,k+1)||dfs(i-1,j,k+1)||dfs(i,j+1,k+1)||dfs(i,j-1,k+1); board[i][j]=tmp; return found; }; for(int i=0;i<board.size();i++) for(int j=0;j<board[0].size();j++) if(dfs(i,j,0)) return true; return false; }" },
+      { "language": "java", "completeCode": "public boolean exist(char[][] board, String word) { for(int i=0;i<board.length;i++) for(int j=0;j<board[0].length;j++) if(dfs(board,word,i,j,0)) return true; return false; } boolean dfs(char[][] b,String w,int i,int j,int k){ if(k==w.length()) return true; if(i<0||i>=b.length||j<0||j>=b[0].length||b[i][j]!=w.charAt(k)) return false; char tmp=b[i][j]; b[i][j]='#'; boolean f=dfs(b,w,i+1,j,k+1)||dfs(b,w,i-1,j,k+1)||dfs(b,w,i,j+1,k+1)||dfs(b,w,i,j-1,k+1); b[i][j]=tmp; return f; }" },
+      { "language": "javascript", "completeCode": "function exist(board,word){ const dfs=(i,j,k)=>{ if(k===word.length) return true; if(i<0||i>=board.length||j<0||j>=board[0].length||board[i][j]!==word[k]) return false; const tmp=board[i][j]; board[i][j]='#'; const f=dfs(i+1,j,k+1)||dfs(i-1,j,k+1)||dfs(i,j+1,k+1)||dfs(i,j-1,k+1); board[i][j]=tmp; return f; }; for(let i=0;i<board.length;i++) for(let j=0;j<board[0].length;j++) if(dfs(i,j,0)) return true; return false; }" }
+    ]
+  },
+  {
+    "title": "Trapping Rain Water",
+    "description": "Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.\n\nExample 1:\nInput: height = [0,1,0,2,1,0,1,3,2,1,2,1]\nOutput: 6\nExplanation: 6 units of rain water are trapped.\n\nExample 2:\nInput: height = [4,2,0,3,2,5]\nOutput: 9\n\nConstraints:\n- n == height.length\n- 1 <= n <= 2 * 10^4\n- 0 <= height[i] <= 10^5",
+    "difficulty": "hard",
+    "tags": ["Array", "Two Pointers", "Dynamic Programming", "Stack", "Monotonic Stack"],
+    "visibleTestCases": [
+      { "input": "height=[0,1,0,2,1,0,1,3,2,1,2,1]", "output": "6", "explanation": "Use two pointers, tracking left and right max heights to calculate trapped water." }
+    ],
+    "hiddenTestCases": [
+      { "input": "height=[4,2,0,3,2,5]", "output": "9" },
+      { "input": "height=[1,0,1]", "output": "1" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int trap(vector<int>& height) {\n\n}" },
+      { "language": "java", "initialCode": "public int trap(int[] height) {\n\n}" },
+      { "language": "javascript", "initialCode": "function trap(height) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int trap(vector<int>& h) { int l=0,r=h.size()-1,lMax=0,rMax=0,water=0; while(l<r){ if(h[l]<=h[r]){ h[l]>=lMax?lMax=h[l]:water+=lMax-h[l]; l++; } else { h[r]>=rMax?rMax=h[r]:water+=rMax-h[r]; r--; } } return water; }" },
+      { "language": "java", "completeCode": "public int trap(int[] h) { int l=0,r=h.length-1,lMax=0,rMax=0,water=0; while(l<r){ if(h[l]<=h[r]){ if(h[l]>=lMax) lMax=h[l]; else water+=lMax-h[l]; l++; } else { if(h[r]>=rMax) rMax=h[r]; else water+=rMax-h[r]; r--; } } return water; }" },
+      { "language": "javascript", "completeCode": "function trap(h){ let l=0,r=h.length-1,lMax=0,rMax=0,water=0; while(l<r){ if(h[l]<=h[r]){ h[l]>=lMax?lMax=h[l]:water+=lMax-h[l]; l++; } else { h[r]>=rMax?rMax=h[r]:water+=rMax-h[r]; r--; } } return water; }" }
+    ]
+  },
+  {
+    "title": "Median of Two Sorted Arrays",
+    "description": "Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.\n\nThe overall run time complexity should be O(log(m+n)).\n\nExample 1:\nInput: nums1 = [1,3], nums2 = [2]\nOutput: 2.00000\nExplanation: merged array = [1,2,3] and median is 2.\n\nExample 2:\nInput: nums1 = [1,2], nums2 = [3,4]\nOutput: 2.50000\nExplanation: merged array = [1,2,3,4] and median is (2+3)/2 = 2.5.\n\nConstraints:\n- nums1.length == m\n- nums2.length == n\n- 0 <= m <= 1000\n- 0 <= n <= 1000",
+    "difficulty": "hard",
+    "tags": ["Array", "Binary Search", "Divide and Conquer"],
+    "visibleTestCases": [
+      { "input": "nums1=[1,3], nums2=[2]", "output": "2.00000", "explanation": "Merged sorted array is [1,2,3]. Median is middle element 2." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums1=[1,2], nums2=[3,4]", "output": "2.50000" },
+      { "input": "nums1=[], nums2=[1]", "output": "1.00000" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {\n\n}" },
+      { "language": "java", "initialCode": "public double findMedianSortedArrays(int[] nums1, int[] nums2) {\n\n}" },
+      { "language": "javascript", "initialCode": "function findMedianSortedArrays(nums1, nums2) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) { vector<int> merged; merge(nums1.begin(),nums1.end(),nums2.begin(),nums2.end(),back_inserter(merged)); int n=merged.size(); return n%2?merged[n/2]:(merged[n/2-1]+merged[n/2])/2.0; }" },
+      { "language": "java", "completeCode": "public double findMedianSortedArrays(int[] nums1, int[] nums2) { int[] merged=new int[nums1.length+nums2.length]; int i=0,j=0,k=0; while(i<nums1.length&&j<nums2.length) merged[k++]=nums1[i]<nums2[j]?nums1[i++]:nums2[j++]; while(i<nums1.length) merged[k++]=nums1[i++]; while(j<nums2.length) merged[k++]=nums2[j++]; int n=merged.length; return n%2==1?merged[n/2]:(merged[n/2-1]+merged[n/2])/2.0; }" },
+      { "language": "javascript", "completeCode": "function findMedianSortedArrays(nums1,nums2){ const merged=[...nums1,...nums2].sort((a,b)=>a-b); const n=merged.length; return n%2?merged[~~(n/2)]:(merged[n/2-1]+merged[n/2])/2; }" }
+    ]
+  },
+  {
+    "title": "Reverse Linked List",
+    "description": "Given the head of a singly linked list, reverse the list, and return the reversed list.\n\nExample 1:\nInput: head = [1,2,3,4,5]\nOutput: [5,4,3,2,1]\n\nExample 2:\nInput: head = [1,2]\nOutput: [2,1]\n\nExample 3:\nInput: head = []\nOutput: []\n\nConstraints:\n- The number of nodes in the list is in the range [0, 5000].\n- -5000 <= Node.val <= 5000\n\nFollow-up: A linked list can be reversed either iteratively or recursively. Could you implement both?",
+    "difficulty": "easy",
+    "tags": ["Linked List", "Recursion"],
+    "visibleTestCases": [
+      { "input": "head=[1,2,3,4,5]", "output": "[5,4,3,2,1]", "explanation": "Use three pointers (prev, curr, next) to iteratively reverse each link." }
+    ],
+    "hiddenTestCases": [
+      { "input": "head=[1,2]", "output": "[2,1]" },
+      { "input": "head=[]", "output": "[]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "ListNode* reverseList(ListNode* head) {\n\n}" },
+      { "language": "java", "initialCode": "public ListNode reverseList(ListNode head) {\n\n}" },
+      { "language": "javascript", "initialCode": "function reverseList(head) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "ListNode* reverseList(ListNode* head) { ListNode *prev=nullptr,*curr=head; while(curr){ ListNode *next=curr->next; curr->next=prev; prev=curr; curr=next; } return prev; }" },
+      { "language": "java", "completeCode": "public ListNode reverseList(ListNode head) { ListNode prev=null,curr=head; while(curr!=null){ ListNode next=curr.next; curr.next=prev; prev=curr; curr=next; } return prev; }" },
+      { "language": "javascript", "completeCode": "function reverseList(head){ let prev=null,curr=head; while(curr){ const next=curr.next; curr.next=prev; prev=curr; curr=next; } return prev; }" }
+    ]
+  },
+  {
+    "title": "Count Primes",
+    "description": "Given an integer n, return the number of prime numbers that are strictly less than n.\n\nA prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.\n\nExample 1:\nInput: n = 10\nOutput: 4\nExplanation: There are 4 primes less than 10: 2, 3, 5, 7.\n\nExample 2:\nInput: n = 0\nOutput: 0\n\nExample 3:\nInput: n = 1\nOutput: 0\n\nConstraints:\n- 0 <= n <= 5 * 10^6\n- Use Sieve of Eratosthenes for O(n log log n) complexity.",
+    "difficulty": "medium",
+    "tags": ["Array", "Math", "Enumeration", "Number Theory"],
+    "visibleTestCases": [
+      { "input": "n=10", "output": "4", "explanation": "Primes less than 10 are 2, 3, 5, 7. Use Sieve of Eratosthenes." }
+    ],
+    "hiddenTestCases": [
+      { "input": "n=0", "output": "0" },
+      { "input": "n=1", "output": "0" },
+      { "input": "n=20", "output": "8" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int countPrimes(int n) {\n\n}" },
+      { "language": "java", "initialCode": "public int countPrimes(int n) {\n\n}" },
+      { "language": "javascript", "initialCode": "function countPrimes(n) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int countPrimes(int n) { if(n<2) return 0; vector<bool> sieve(n,true); sieve[0]=sieve[1]=false; for(int i=2;i*i<n;i++) if(sieve[i]) for(int j=i*i;j<n;j+=i) sieve[j]=false; return count(sieve.begin(),sieve.end(),true); }" },
+      { "language": "java", "completeCode": "public int countPrimes(int n) { if(n<2) return 0; boolean[] notPrime=new boolean[n]; int count=0; for(int i=2;i<n;i++){ if(!notPrime[i]){ count++; for(long j=(long)i*i;j<n;j+=i) notPrime[(int)j]=true; } } return count; }" },
+      { "language": "javascript", "completeCode": "function countPrimes(n){ if(n<2) return 0; const sieve=new Array(n).fill(true); sieve[0]=sieve[1]=false; for(let i=2;i*i<n;i++) if(sieve[i]) for(let j=i*i;j<n;j+=i) sieve[j]=false; return sieve.filter(Boolean).length; }" }
+    ]
+  },
+  {
+    "title": "Maximum Depth of Binary Tree",
+    "description": "Given the root of a binary tree, return its maximum depth.\n\nA binary tree's maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.\n\nExample 1:\nInput: root = [3,9,20,null,null,15,7]\nOutput: 3\n\nExample 2:\nInput: root = [1,null,2]\nOutput: 2\n\nConstraints:\n- The number of nodes in the tree is in the range [0, 10^4].\n- -100 <= Node.val <= 100",
+    "difficulty": "easy",
+    "tags": ["Tree", "DFS", "BFS", "Binary Tree"],
+    "visibleTestCases": [
+      { "input": "root=[3,9,20,null,null,15,7]", "output": "3", "explanation": "Longest path is 3→20→15 or 3→20→7, depth = 3." }
+    ],
+    "hiddenTestCases": [
+      { "input": "root=[1,null,2]", "output": "2" },
+      { "input": "root=[]", "output": "0" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "int maxDepth(TreeNode* root) {\n\n}" },
+      { "language": "java", "initialCode": "public int maxDepth(TreeNode root) {\n\n}" },
+      { "language": "javascript", "initialCode": "function maxDepth(root) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "int maxDepth(TreeNode* root) { if(!root) return 0; return 1+max(maxDepth(root->left),maxDepth(root->right)); }" },
+      { "language": "java", "completeCode": "public int maxDepth(TreeNode root) { if(root==null) return 0; return 1+Math.max(maxDepth(root.left),maxDepth(root.right)); }" },
+      { "language": "javascript", "completeCode": "function maxDepth(root){ if(!root) return 0; return 1+Math.max(maxDepth(root.left),maxDepth(root.right)); }" }
+    ]
+  },
+  {
+    "title": "Symmetric Tree",
+    "description": "Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).\n\nExample 1:\nInput: root = [1,2,2,3,4,4,3]\nOutput: true\nExplanation: The tree is symmetric.\n\nExample 2:\nInput: root = [1,2,2,null,3,null,3]\nOutput: false\nExplanation: The right subtree is not a mirror of the left.\n\nConstraints:\n- The number of nodes in the tree is in the range [1, 1000].\n- -100 <= Node.val <= 100",
+    "difficulty": "easy",
+    "tags": ["Tree", "DFS", "BFS", "Binary Tree"],
+    "visibleTestCases": [
+      { "input": "root=[1,2,2,3,4,4,3]", "output": "true", "explanation": "Left subtree is a mirror reflection of the right subtree." }
+    ],
+    "hiddenTestCases": [
+      { "input": "root=[1,2,2,null,3,null,3]", "output": "false" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "bool isSymmetric(TreeNode* root) {\n\n}" },
+      { "language": "java", "initialCode": "public boolean isSymmetric(TreeNode root) {\n\n}" },
+      { "language": "javascript", "initialCode": "function isSymmetric(root) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "bool isSymmetric(TreeNode* root) { function<bool(TreeNode*,TreeNode*)> mirror=[&](TreeNode* l,TreeNode* r)->bool{ if(!l&&!r) return true; if(!l||!r) return false; return l->val==r->val&&mirror(l->left,r->right)&&mirror(l->right,r->left); }; return mirror(root->left,root->right); }" },
+      { "language": "java", "completeCode": "public boolean isSymmetric(TreeNode root) { return mirror(root.left,root.right); } boolean mirror(TreeNode l,TreeNode r){ if(l==null&&r==null) return true; if(l==null||r==null) return false; return l.val==r.val&&mirror(l.left,r.right)&&mirror(l.right,r.left); }" },
+      { "language": "javascript", "completeCode": "function isSymmetric(root){ const mirror=(l,r)=>{ if(!l&&!r) return true; if(!l||!r) return false; return l.val===r.val&&mirror(l.left,r.right)&&mirror(l.right,r.left); }; return mirror(root.left,root.right); }" }
+    ]
+  },
+  {
+    "title": "Generate Parentheses",
+    "description": "Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.\n\nExample 1:\nInput: n = 3\nOutput: [\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]\n\nExample 2:\nInput: n = 1\nOutput: [\"()\"]\n\nConstraints:\n- 1 <= n <= 8\n- Use backtracking: add '(' if open < n, add ')' if close < open.",
+    "difficulty": "medium",
+    "tags": ["String", "Dynamic Programming", "Backtracking"],
+    "visibleTestCases": [
+      { "input": "n=3", "output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]", "explanation": "Backtrack by adding '(' when open < n and ')' when close < open." }
+    ],
+    "hiddenTestCases": [
+      { "input": "n=1", "output": "[\"()\"]" },
+      { "input": "n=2", "output": "[\"(())\",\"()()\"]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "vector<string> generateParenthesis(int n) {\n\n}" },
+      { "language": "java", "initialCode": "public List<String> generateParenthesis(int n) {\n\n}" },
+      { "language": "javascript", "initialCode": "function generateParenthesis(n) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "vector<string> generateParenthesis(int n) { vector<string> res; function<void(string,int,int)> bt=[&](string s,int o,int c){ if(s.size()==2*n){res.push_back(s);return;} if(o<n) bt(s+'(',o+1,c); if(c<o) bt(s+')',o,c+1); }; bt(\"\",0,0); return res; }" },
+      { "language": "java", "completeCode": "public List<String> generateParenthesis(int n) { List<String> res=new ArrayList<>(); bt(res,\"\",0,0,n); return res; } void bt(List<String> res,String s,int o,int c,int n){ if(s.length()==2*n){res.add(s);return;} if(o<n) bt(res,s+\"(\",o+1,c,n); if(c<o) bt(res,s+\")\",o,c+1,n); }" },
+      { "language": "javascript", "completeCode": "function generateParenthesis(n){ const res=[]; const bt=(s,o,c)=>{ if(s.length===2*n){res.push(s);return;} if(o<n) bt(s+'(',o+1,c); if(c<o) bt(s+')',o,c+1); }; bt('',0,0); return res; }" }
+    ]
+  },
+  {
+    "title": "Subsets",
+    "description": "Given an integer array nums of unique elements, return all possible subsets (the power set).\n\nThe solution set must not contain duplicate subsets. Return the solution in any order.\n\nExample 1:\nInput: nums = [1,2,3]\nOutput: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]\n\nExample 2:\nInput: nums = [0]\nOutput: [[],[0]]\n\nConstraints:\n- 1 <= nums.length <= 10\n- -10 <= nums[i] <= 10\n- All the numbers of nums are unique.",
+    "difficulty": "medium",
+    "tags": ["Array", "Backtracking", "Bit Manipulation"],
+    "visibleTestCases": [
+      { "input": "nums=[1,2,3]", "output": "[[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]", "explanation": "For each element decide include or exclude, yielding 2^n subsets." }
+    ],
+    "hiddenTestCases": [
+      { "input": "nums=[0]", "output": "[[],[0]]" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "vector<vector<int>> subsets(vector<int>& nums) {\n\n}" },
+      { "language": "java", "initialCode": "public List<List<Integer>> subsets(int[] nums) {\n\n}" },
+      { "language": "javascript", "initialCode": "function subsets(nums) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "vector<vector<int>> subsets(vector<int>& nums) { vector<vector<int>> res={{}}; for(int n:nums){ int size=res.size(); for(int i=0;i<size;i++){ res.push_back(res[i]); res.back().push_back(n); } } return res; }" },
+      { "language": "java", "completeCode": "public List<List<Integer>> subsets(int[] nums) { List<List<Integer>> res=new ArrayList<>(); res.add(new ArrayList<>()); for(int n:nums){ int size=res.size(); for(int i=0;i<size;i++){ List<Integer> sub=new ArrayList<>(res.get(i)); sub.add(n); res.add(sub); } } return res; }" },
+      { "language": "javascript", "completeCode": "function subsets(nums){ const res=[[]]; for(const n of nums){ const size=res.length; for(let i=0;i<size;i++) res.push([...res[i],n]); } return res; }" }
+    ]
+  },
+  {
+    "title": "Longest Palindromic Substring",
+    "description": "Given a string s, return the longest palindromic substring in s.\n\nA palindrome is a string that reads the same forward and backward.\n\nExample 1:\nInput: s = \"babad\"\nOutput: \"bab\"\nExplanation: \"aba\" is also a valid answer.\n\nExample 2:\nInput: s = \"cbbd\"\nOutput: \"bb\"\n\nConstraints:\n- 1 <= s.length <= 1000\n- s consists of only digits and English letters.",
+    "difficulty": "medium",
+    "tags": ["String", "Dynamic Programming"],
+    "visibleTestCases": [
+      { "input": "s=babad", "output": "bab", "explanation": "Expand around center for both odd and even length palindromes." }
+    ],
+    "hiddenTestCases": [
+      { "input": "s=cbbd", "output": "bb" },
+      { "input": "s=a", "output": "a" },
+      { "input": "s=racecar", "output": "racecar" }
+    ],
+    "startCode": [
+      { "language": "cpp", "initialCode": "string longestPalindrome(string s) {\n\n}" },
+      { "language": "java", "initialCode": "public String longestPalindrome(String s) {\n\n}" },
+      { "language": "javascript", "initialCode": "function longestPalindrome(s) {\n\n}" }
+    ],
+    "referenceSolution": [
+      { "language": "cpp", "completeCode": "string longestPalindrome(string s) { int start=0,maxLen=1; auto expand=[&](int l,int r){ while(l>=0&&r<s.size()&&s[l]==s[r]){if(r-l+1>maxLen){start=l;maxLen=r-l+1;}l--;r++;} }; for(int i=0;i<s.size();i++){expand(i,i);expand(i,i+1);} return s.substr(start,maxLen); }" },
+      { "language": "java", "completeCode": "public String longestPalindrome(String s) { int start=0,maxLen=1; for(int i=0;i<s.length();i++){ int len1=expand(s,i,i),len2=expand(s,i,i+1); int len=Math.max(len1,len2); if(len>maxLen){maxLen=len;start=i-(len-1)/2;} } return s.substring(start,start+maxLen); } int expand(String s,int l,int r){ while(l>=0&&r<s.length()&&s.charAt(l)==s.charAt(r)){l--;r++;} return r-l-1; }" },
+      { "language": "javascript", "completeCode": "function longestPalindrome(s){ let start=0,maxLen=1; const expand=(l,r)=>{ while(l>=0&&r<s.length&&s[l]===s[r]){if(r-l+1>maxLen){start=l;maxLen=r-l+1;}l--;r++;} }; for(let i=0;i<s.length;i++){expand(i,i);expand(i,i+1);} return s.slice(start,start+maxLen); }" }
+    ]
+  }
+]
